@@ -1,0 +1,12 @@
+# Phần 1 – Phân tích logic
+Client nhận về:
+[Movie@3a1b2c3d, Movie@4f2e1a0b]
+thay vì JSON vì trong code đã dùng:
+return movies.toString();
+movies`là `List<Movie>`. Khi gọi `toString()`, Java sẽ gọi `toString()` của từng object `Movie`.
+Do class Movie không override toString(), Java dùng toString() mặc định của Object, kết quả sẽ có dạng:
+TênClass@địa_chỉ_bộ_nhớ
+ví dụ:Movie@3a1b2c3d
+Vì vậy dữ liệu trả về chỉ là chuỗi văn bản thông thường, không phải JSON hợp lệ nên frontend không thể parse được.
+Nguyên nhân gốc rễ nằm ở:public String getMovies()và:return movies.toString();
+API đang trả về String thay vì trả về List<Movie> để Spring Boot tự động chuyển thành JSON.
